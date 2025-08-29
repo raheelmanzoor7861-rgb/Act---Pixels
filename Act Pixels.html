@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Act Pixels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* General Body and Font Styling */
+        body {
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* Reusable Container and Section Header */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .content-section {
+            padding: 60px 0;
+        }
+        .section-header {
+            text-align: center;
+            padding-bottom: 40px;
+        }
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #00ff00;
+        }
+        .section-header p {
+            font-size: 1em;
+            color: #b3b3b3;
+            margin: 0;
+        }
+        /* --- Header and Navigation Bar --- */
+        #header {
+            background: #1a1a1a;
+            padding: 20px 0;
+            height: 92px;
+            box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            transition: all 0.5s ease-in-out;
+        }
+        #header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        #logo a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.2em;
+            color: #00ff00;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        /* New CSS rule for the icon */
+        #logo a i {
+            margin-right: 10px;
+        }
+        .nav-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        .nav-menu a {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            color: #f0f0f0;
+            text-decoration: none;
+            padding: 10px 0;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-menu a:hover,
+        .nav-menu .menu-active a {
+            color: #00ff00;
+        }
+        /* --- Hero Section (Home) --- */
+        #home {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            padding: 0;
+            background: url('https://images.pexels.com/photos/4050319/pexels-photo-4050319.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #home:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .intro-content {
+            position: relative;
+            text-align: center;
+            padding: 0 15px;
+            z-index: 10;
+            color: #fff;
+        }
+        .intro-content h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+        .intro-content .highlight {
+            color: #00ff00;
+            position: relative;
+            display: inline-block;
+            border-right: 2px solid #00ff00;
+            padding-right: 5px;
+            animation: blink-cursor 0.75s step-end infinite;
+        }
+        .intro-text {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1.2s ease-in-out;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #00ff00;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            animation: fadeInUp 1.4s ease-in-out;
+        }
+        .cta-button:hover {
+            background-color: #00b300;
+            transform: translateY(-3px);
+        }
+        /* Services Section */
+        .services-section {
+            background-color: #222;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .services-section .box {
+            text-align: center;
+            padding: 40px;
+            margin-bottom: 30px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .services-section .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+        .services-section .icon {
+            width: 80px;
+            height: 80px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+        }
+        .services-section .icon i {
+            font-size: 2.5em;
+            color: #00ff00;
+            transition: color 0.3s;
+        }
+        .services-section .box:hover .icon i {
+            color: #00b300;
+        }
+        /* Customers Section (New) */
+        .customers-section {
+            background-color: #1a1a1a;
+            padding: 60px 0;
+        }
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            height: 450px;
+        }
+        /* Projects Section */
+        .projects-section {
+            background-color: #1a1a1a;
+            overflow: hidden;
+        }
+        .marquee-container {
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        .marquee-projects {
+            display: flex;
+            gap: 30px;
+            animation: scroll-marquee 25s linear infinite;
+            width: fit-content;
+        }
+        .marquee-projects:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 255, 0, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #1a1a1a;
+            padding: 20px;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-info h3 {
+            color: #1a1a1a;
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        /* My Experience Section */
+        .experience-section {
+            background-color: #222;
+        }
+        .experience-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        /* --- UPDATED CSS FOR SLIDING ANIMATION --- */
+        .experience-logo-card {
+            position: relative; /* Needed for positioning the name */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 120px;
+            height: 120px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden; /* Hides the content that's outside the card's boundaries */
+        }
+        .experience-logo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+        .experience-logo-card i {
+            font-size: 3em;
+            color: #00ff00;
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out; /* Add opacity to the transition */
+        }
+        .experience-logo-card:hover i {
+            transform: scale(0.5); /* Shrink the icon */
+            opacity: 0; /* Make the icon disappear */
+        }
+        .card-name {
+            position: absolute;
+            top: 100%; /* Position the name at the bottom of the card */
+            left: 50%;
+            transform: translate(-50%, 0); /* Center horizontally, no vertical shift initially */
+            color: #00ff00;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: transform 0.4s ease-out; /* Animate the transform property */
+        }
+        .experience-logo-card:hover .card-name {
+            transform: translate(-50%, -100%); /* Slide the name up by 100% of its own height */
+        }
+        /* --- END OF UPDATED CSS --- */
+        
+        /* About Section */
+        .about-section {
+            background-color: #222;
+        }
+        /* New CSS to handle the "My Story" section without an image */
+        .about-content-full {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+        .about-content-full .content {
+            flex: 1;
+        }
+        .about-content-full .content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #00ff00;
+        }
+        .about-content-full .content p {
+            font-size: 1.1em;
+            color: #b3b3b3;
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
+        /* Contact Section */
+        .contact-section {
+            background-color: #1a1a1a;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .info-item {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            background-color: #222;
+            min-width: 250px;
+        }
+        .info-item:hover {
+            transform: translateY(-5px);
+        }
+        .info-item i {
+            font-size: 2.5em;
+            color: #00ff00;
+            margin-bottom: 15px;
+        }
+        .info-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+        }
+        .info-item p {
+            margin: 0;
+            color: #b3b3b3;
+        }
+        .info-item a {
+            color: #00ff00;
+            text-decoration: none;
+        }
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes blink-cursor {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #00ff00;
+            }
+        }
+
+        /* --- New CSS for the Modal "Book" --- */
+        .services-modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+        }
+        .services-modal.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: #1f1f1f;
+            color: #f0f0f0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ff00;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.5s ease-in-out;
+        }
+        .services-modal.is-visible .modal-content {
+            transform: scale(1);
+        }
+        .modal-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: #00ff00;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .modal-content p {
+            font-size: 1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #b3b3b3;
+        }
+        .modal-content p:last-child {
+            margin-bottom: 0;
+        }
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #00ff00;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-button:hover {
+            color: #00b300;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <div id="logo">
+                <a href="#home" class="scrollto"><i class="fa-solid fa-camera"></i> Act Pixels</a>
+            </div>
+            <nav id="nav-menu-container">
+                <ul class="nav-menu">
+                    <li class="menu-active"><a href="#home" class="scrollto">Home</a></li>
+                    <li><a href="#" id="services-link">Services</a></li>
+                    <li><a href="#customers" class="scrollto">Customers</a></li>
+                    <li><a href="#experience" class="scrollto">Experience</a></li>
+                    <li><a href="#about" class="scrollto">About</a></li>
+                    <li><a href="#contact" class="scrollto">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section id="home" class="hero-section">
+        <div class="intro-content">
+            <h1>Get in touch with <span class="highlight" id="typed-text"></span></h1>
+            <p class="intro-text">
+                I am a passionate web developer with a creative edge. Besides building modern and responsive websites, I specialize in video editing, thumbnail design, and poster designing. My goal is to help bring ideas to life through visually appealing digital content and seamless web experiences.
+            </p>
+            <a href="#contact" class="cta-button scrollto">start your orders</a>
+        </div>
+    </section>
+    <section id="services-provided" class="content-section services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Services</h2>
+                <p>The specialized services I offer to help bring your digital vision to life.</p>
+            </div>
+            <div class="service-grid">
+                <div class="box">
+                    <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h4 class="title">Web Development</h4>
+                    <p class="description">Crafting modern, responsive, and high-performance websites from the ground up.</p>
+                </div>
+                <div class="box">
+                    <div class="icon"><i class="fa-solid fa-video"></i></div>
+                    <h4 class="title">Video Editing</h4>
+                    <p class="description">Creating professional-quality videos for social media, marketing, and more.</p>
+                </div>
+                <div class="box">
+                    <div class="icon"><i class="fa-solid fa-palette"></i></div>
+                    <h4 class="title">Graphic Design</h4>
+                    <p class="description">Designing stunning thumbnails and posters that capture attention and tell a story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="customers" class="content-section customers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Customers Day by Day:</h2>
+                <p>Tracking the growth of our valued customers over time.</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="customerChart"></canvas>
+            </div>
+        </div>
+    </section>
+    <section id="experience" class="content-section experience-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Experience</h2>
+                <p>Some of the technologies I've worked with.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-html5"></i>
+                    <span class="card-name">HTML5</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-css3"></i>
+                    <span class="card-name">CSS3</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-js"></i>
+                    <span class="card-name">JavaScript</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-python"></i>
+                    <span class="card-name">Python</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-php"></i>
+                    <span class="card-name">PHP</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-java"></i>
+                    <span class="card-name">Java</span>
+                </div>
+                <div class="experience-logo-card">
+                    <i class="fa-brands fa-rust"></i>
+                    <span class="card-name">Rust</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="content-section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p>Learn more about my background, skills, and professional journey.</p>
+            </div>
+            <div class="about-content-full">
+                <div class="content">
+                    <h3>My Story</h3>
+                    <p>
+                        I've always been fascinated by the intersection of technology and art. My journey began with graphic design and video editing, where I honed my creative eye. This naturally led me to web development, where I discovered the power of code to create interactive and dynamic experiences.
+                    </p>
+                    <p>
+                        I'm constantly learning and adapting to the latest industry trends to ensure my work is always modern and impactful. My mission is to help individuals and businesses achieve their goals through compelling digital content and seamless user experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="content-section contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Me</h2>
+                <p>Ready to start a project? Let's connect and turn your ideas into reality!</p>
+                <p>contact number: 03339610758</p>
+            </div>
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>your.email@example.com</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <h4>LinkedIn</h4>
+                    <p><a href="#">linkedin.com/in/yourprofile</a></p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-brands fa-github"></i>
+                    <h4>GitHub</h4>
+                    <p><a href="#">github.com/yourusername</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="services-modal" class="services-modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Our Services</h2>
+            <p>I am a professional Web Developer, Video Editor, and Graphic Designer with years of experience creating visually appealing and highly functional digital solutions. I specialize in developing responsive websites, designing captivating graphics, and editing videos that leave a lasting impact. My approach combines creativity, technical expertise, and attention to detail, ensuring that every project I work on exceeds expectations. Whether you need a sleek website, engaging video content, or eye-catching designs, I am dedicated to delivering top-quality results tailored to your needs. For inquiries or to collaborate on your next project, feel free to contact me at 03339610758</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // A simple function to handle smooth scrolling for navigation links
+        function setupSmoothScrolling() {
+            const scrollLinks = document.querySelectorAll('a.scrollto');
+            scrollLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        // Function for the typing and backspacing animation
+        function setupTypingAnimation() {
+            const typedTextElement = document.getElementById('typed-text');
+            const services = ['Web Development', 'Graphic Designing', 'Video Editing'];
+            let serviceIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            function type() {
+                const currentService = services[serviceIndex];
+                let displayText = '';
+                if (isDeleting) {
+                    displayText = currentService.substring(0, charIndex - 1);
+                } else {
+                    displayText = currentService.substring(0, charIndex + 1);
+                }
+                typedTextElement.textContent = displayText;
+                if (!isDeleting && charIndex === currentService.length) {
+                    isDeleting = true;
+                    setTimeout(type, 1000);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    serviceIndex = (serviceIndex + 1) % services.length;
+                    setTimeout(type, 500);
+                } else {
+                    const speed = isDeleting ? 50 : 150;
+                    charIndex += isDeleting ? -1 : 1;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        // Function to create the customer growth chart
+        function setupCustomerChart() {
+            const ctx = document.getElementById('customerChart').getContext('2d');
+            const chartData = {
+                labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8'],
+                datasets: [{
+                    label: 'Customers',
+                    data: [2, 5, 8, 15, 20, 25, 30, 40],
+                    borderColor: '#00ff00',
+                    backgroundColor: 'rgba(0, 255, 0, 0.2)',
+                    fill: true,
+                    tension: 0.5,
+                    borderWidth: 2,
+                    pointBackgroundColor: '#00ff00',
+                    pointBorderColor: '#fff',
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#00b300',
+                }]
+            };
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Customer Growth Over Time',
+                        color: '#f0f0f0',
+                        font: {
+                            size: 20,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)',
+                        },
+                        ticks: {
+                            color: '#b3b3b3'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)',
+                        },
+                        ticks: {
+                            color: '#b3b3b3',
+                            beginAtZero: true,
+                            callback: function(value) {
+                                return value;
+                            }
+                        }
+                    }
+                },
+                animation: false
+            };
+            new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: chartOptions
+            });
+        }
+        // Function to trigger chart animation on scroll
+        function setupScrollAnimation() {
+            const chartSection = document.getElementById('customers');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setupCustomerChart();
+                        observer.disconnect();
+                    }
+                });
+            }, observerOptions);
+            if (chartSection) {
+                observer.observe(chartSection);
+            }
+        }
+        // --- New Modal Script ---
+        function setupServicesModal() {
+            const servicesLink = document.getElementById('services-link');
+            const modal = document.getElementById('services-modal');
+            const closeButton = modal.querySelector('.close-button');
+
+            servicesLink.addEventListener('click', (event) => {
+                event.preventDefault(); // Prevents the link from jumping to a section
+                modal.classList.add('is-visible');
+            });
+
+            closeButton.addEventListener('click', () => {
+                modal.classList.remove('is-visible');
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.classList.remove('is-visible');
+                }
+            });
+        }
+        // Run all setup functions when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            setupSmoothScrolling();
+            setupTypingAnimation();
+            setupScrollAnimation();
+            setupServicesModal(); // Call the new modal function
+        });
+    </script>
+    <script>
+        // <![CDATA[  <-- For SVG support
+        if ('WebSocket' in window) {
+            (function () {
+                function refreshCSS() {
+                    var sheets = [].slice.call(document.getElementsByTagName("link"));
+                    var head = document.getElementsByTagName("head")[0];
+                    for (var i = 0; i < sheets.length; ++i) {
+                        var elem = sheets[i];
+                        var parent = elem.parentElement || head;
+                        parent.removeChild(elem);
+                        var rel = elem.rel;
+                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                        }
+                        parent.appendChild(elem);
+                    }
+                }
+                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                var address = protocol + window.location.host + window.location.pathname + '/ws';
+                var socket = new WebSocket(address);
+                socket.onmessage = function (msg) {
+                    if (msg.data == 'reload') window.location.reload();
+                    else if (msg.data == 'refreshcss') refreshCSS();
+                };
+                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                    console.log('Live reload enabled.');
+                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                }
+            })();
+        } else {
+            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+        }
+        // ]]>
+    </script>
+</body>
+</html>
